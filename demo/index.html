@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage and Real Estate Calculators: demo</title>
+<meta name="description" content="16 free mortgage and real estate calculators in plain JavaScript. MIT licensed.">
+<style>
+  :root { --ink: #1b2330; --muted: #5d6673; --line: #e3e7ee; --bg: #f6f8fb; --card: #ffffff; --blue: #1f5fbf; --blue-soft: #e8f0fc; --green: #1d7a4f; --green-soft: #e5f4ec; --amber-soft: #fff5e0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: linear-gradient(120deg, #143d7a, #1f5fbf 60%, #1d7a4f); color: #fff; padding: 22px 0 18px; }
+  header .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header h1 { margin: 0 0 4px; font-size: 1.45rem; line-height: 1.2; }
+  header p { margin: 0; opacity: .9; font-size: .95rem; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  nav { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  nav button { flex: 0 0 auto; border: 0; background: var(--card); color: var(--ink); padding: 8px 12px; border-radius: 999px; font: inherit; font-size: .9rem; cursor: pointer; box-shadow: 0 1px 2px rgba(20, 40, 80, .08); }
+  nav button[aria-current="true"] { background: var(--blue); color: #fff; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  @media (min-width: 860px) { .layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; } .result { position: sticky; top: 12px; } }
+  .panel { background: var(--card); border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(20, 40, 80, .07); }
+  .panel h2 { margin: 0 0 4px; font-size: 1.2rem; }
+  .intro { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+  .grp { margin: 14px 0 6px; font-weight: 700; font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
+  .row2 { display: grid; gap: 10px; }
+  @media (min-width: 520px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  label { display: block; margin-bottom: 10px; }
+  .lt { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 4px; }
+  .inp { display: flex; align-items: center; background: var(--bg); border-radius: 10px; padding: 0 10px; }
+  .inp i { font-style: normal; color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .inp input, .inp select { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; padding: 10px 6px; color: var(--ink); }
+  .inp input:focus, .inp select:focus { outline: none; }
+  .inp:focus-within { box-shadow: 0 0 0 2px var(--blue); }
+  .hint { display: block; color: var(--muted); font-size: .8rem; margin-top: 3px; }
+  .btn { width: 100%; border: 0; border-radius: 12px; padding: 12px; font: inherit; font-weight: 700; color: #fff; background: var(--green); cursor: pointer; margin-top: 6px; }
+  .big { font-size: 2.2rem; font-weight: 800; line-height: 1.1; color: var(--green); }
+  .label { color: var(--muted); margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  td:last-child { text-align: right; font-weight: 600; padding-left: 12px; }
+  .src { margin-top: 14px; background: var(--blue-soft); border-radius: 12px; padding: 10px 12px; }
+  .src h3, .faq h3 { margin: 0 0 6px; font-size: .95rem; }
+  .src td { border-color: rgba(31, 95, 191, .15); }
+  .note { margin-top: 12px; background: var(--amber-soft); border-radius: 12px; padding: 10px 12px; font-size: .9rem; }
+  .live { display: inline-block; margin-top: 12px; color: var(--blue); font-weight: 600; text-decoration: none; }
+  .faq details { border-top: 1px solid var(--line); padding: 8px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 8px 16px 28px; }
+  footer a { color: var(--blue); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Mortgage and Real Estate Calculators</h1>
+  <p>16 free calculators. Plain JavaScript, no sign up, nothing leaves your browser.</p>
+</div></header>
+<main>
+  <nav id="picker" aria-label="Pick a calculator"></nav>
+  <div class="layout">
+    <section class="panel" id="formPanel"></section>
+    <section class="panel result" id="result" aria-live="polite"></section>
+  </div>
+  <section class="panel faq" id="faq"></section>
+</main>
+<footer>MIT License. Copyright (c) 2026 Ryan Nichols. Live versions at <a href="https://toolkits.theleadflowpro.com/mortgage/">toolkits.theleadflowpro.com</a>.</footer>
+<script src="../mortgage-calculators.js"></script>
+<script>
+(function () {
+  "use strict";
+  var MC = window.MortgageCalculators, current = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  };
+  var field = function (f) {
+    var box = el("span", { class: "inp" });
+    if (f.type === "select") {
+      var s = el("select", { name: f.name });
+      f.options.forEach(function (o) { var op = el("option", { value: o.value, text: o.label }); if (o.selected) op.selected = true; s.appendChild(op); });
+      box.appendChild(s);
+    } else {
+      if (f.pre) box.appendChild(el("i", { text: f.pre }));
+      box.appendChild(el("input", { name: f.name, inputmode: "decimal", value: f.value, autocomplete: "off" }));
+      if (f.post) box.appendChild(el("i", { text: f.post }));
+    }
+    return el("label", {}, [el("span", { class: "lt", text: f.label }), box, f.hint ? el("small", { class: "hint", text: f.hint }) : null]);
+  };
+  var table = function (rows) {
+    return el("table", {}, [el("tbody", {}, rows.map(function (r) { return el("tr", {}, [el("td", { text: r[0] }), el("td", { text: r[1] })]); }))]);
+  };
+  var show = function (form) {
+    var r = current && MC.calculators[current.slug](form), out = $("result");
+    out.textContent = "";
+    if (!r) return;
+    out.appendChild(el("div", { class: "big", text: r.big }));
+    out.appendChild(el("div", { class: "label", text: r.label }));
+    if (r.rows && r.rows.length) out.appendChild(table(r.rows));
+    if (r.cmp && r.cmp.length) out.appendChild(el("div", { class: "src" }, [el("h3", { text: "What the rules and research say" }), table(r.cmp)]));
+    if (r.note) out.appendChild(el("div", { class: "note", text: r.note }));
+    out.appendChild(el("a", { class: "live", href: current.url, text: "Open the live version" }));
+  };
+  var open = function (slug) {
+    current = MC.find(slug) || MC.tools[0];
+    Array.prototype.forEach.call($("picker").children, function (b) { b.setAttribute("aria-current", String(b.getAttribute("data-slug") === current.slug)); });
+    var form = el("form", { novalidate: "" });
+    current.layout.forEach(function (item) {
+      if (item.type === "group") form.appendChild(el("p", { class: "grp", text: item.label }));
+      else if (item.type === "row") form.appendChild(el("div", { class: "row2" }, item.fields.map(field)));
+      else form.appendChild(field(item));
+    });
+    form.appendChild(el("button", { class: "btn", type: "submit", text: current.button }));
+    form.addEventListener("submit", function (e) { e.preventDefault(); show(form); });
+    form.addEventListener("input", function () { show(form); });
+    form.addEventListener("change", function () { show(form); });
+    var panel = $("formPanel");
+    panel.textContent = "";
+    panel.appendChild(el("h2", { text: current.heading }));
+    panel.appendChild(el("p", { class: "intro", text: current.intro }));
+    panel.appendChild(form);
+    var faq = $("faq");
+    faq.textContent = "";
+    faq.appendChild(el("h3", { text: "Questions people ask" }));
+    current.faqs.forEach(function (q) { faq.appendChild(el("details", {}, [el("summary", { text: q.q }), el("p", { text: q.a })])); });
+    document.title = current.name + ": Mortgage and Real Estate Calculators";
+    show(form);
+  };
+  MC.tools.forEach(function (t) {
+    var b = el("button", { type: "button", "data-slug": t.slug, text: t.name });
+    b.addEventListener("click", function () { location.hash = t.slug; });
+    $("picker").appendChild(b);
+  });
+  window.addEventListener("hashchange", function () { open(location.hash.slice(1)); });
+  open(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

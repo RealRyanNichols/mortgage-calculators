@@ -1,0 +1,41 @@
+{
+  "name": "mortgage-real-estate-calculators",
+  "version": "1.0.0",
+  "description": "16 free mortgage and real estate calculators in plain JavaScript. One file, no dependencies.",
+  "main": "mortgage-calculators.js",
+  "files": [
+    "mortgage-calculators.js",
+    "demo/"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "mortgage",
+    "mortgage-calculator",
+    "real-estate",
+    "home-affordability",
+    "refinance",
+    "heloc",
+    "dscr",
+    "rent-vs-buy",
+    "cash-to-close",
+    "mortgage-points",
+    "seller-net-sheet",
+    "loan-calculator",
+    "amortization"
+  ],
+  "author": "Ryan Nichols",
+  "license": "MIT",
+  "homepage": "https://toolkits.theleadflowpro.com/mortgage/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RealRyanNichols/mortgage-calculators.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RealRyanNichols/mortgage-calculators/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
