@@ -93,7 +93,9 @@ Agents, loan officers, builders and anyone who helps buyers can drop the live ve
 <script src="https://toolkits.theleadflowpro.com/embed.js" async></script>
 ```
 
-Swap `mortgage-payment` for any slug in the table above.
+Keep the `calc:` prefix for these 16 calculators. Swap `mortgage-payment` for the slug in the table above. The [LeadFlow installation guide](https://toolkits.theleadflowpro.com/install/) shows where to paste the snippet on your platform. Its general example uses `tool:` for a different set of tools.
+
+Check the published page on a phone. Change one input, select **Show my numbers** on the payment calculator, confirm the result updates and make sure the last row is visible. The hosted embed loads a third-party script and frame. Use the local JavaScript example above if the page must work offline.
 
 ## Where the numbers come from
 
